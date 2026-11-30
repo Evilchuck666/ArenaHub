@@ -115,7 +115,7 @@ The `map_cpm*` packs come with the CPMA map pack, and `q3wpak0-4` and
 
 The window follows the layout of
 [QuakeBundle](https://github.com/Evilchuck666/QuakeBundle) in Quake III
-Arena's colours: blood red for the main actions and ember gold for highlights.
+Arena's colors: blood red for the main actions and ember gold for highlights.
 The **Install**, **Play**, **Server** and **Maps** tabs are on the left. The
 **Activity Center** on the right shows the installation steps, the progress,
 the activity log and a button to open the game folder.
@@ -175,12 +175,12 @@ them straight into every `player.cfg` and leaves the rest of each file as it is.
 It only adds config files that are missing, so your own edits survive updates.
 The originals live in [`assets/cfg/`](assets/cfg/).
 
-Names can use Quake III colour codes: `^` followed by a digit colours the text
+Names can use Quake III color codes: `^` followed by a digit colors the text
 after it (`^1` red, `^2` green, `^3` yellow, `^4` blue, `^5` cyan, `^6` magenta,
 `^7` white, `^0` black). The buttons next to the name insert them, and the
 preview shows the name as the game draws it. If the name doesn't end in white,
 ArenaHub adds `^7` to the end of the name it saves in `player.cfg`. That way kill
-messages and other text after the name don't take its colour.
+messages and other text after the name don't take its color.
 
 In the mods, teammates and enemies get fixed, easy-to-spot models: teammates
 look like Ranger and enemies like a bright Tank Jr. CPMA, OSP and Threewave use
