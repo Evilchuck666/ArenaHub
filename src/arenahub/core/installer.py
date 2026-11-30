@@ -126,7 +126,7 @@ def _steam(ctx: Context, options: InstallOptions, install_dir: Path) -> steam.St
     try:
         result = steam.run(ctx, options.username, options.password, keys, download)
     finally:
-        # A cancelled or failed download leaves unfinished files behind.
+        # A canceled or failed download leaves unfinished files behind.
         for name in QUAKE3_DIRS:
             for part in (install_dir / name).glob(f"**/*{PART_SUFFIX}"):
                 part.unlink(missing_ok=True)

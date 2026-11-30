@@ -8,7 +8,7 @@ import traceback
 from PySide6.QtCore import QObject, Signal
 
 from ..core import installer
-from ..core.context import Cancelled, Context, Prompt, TaskError
+from ..core.context import Canceled, Context, Prompt, TaskError
 
 
 class QtContext(Context):
@@ -34,7 +34,7 @@ class QtContext(Context):
         self._answered.clear()
         self._worker.prompt.emit(prompt)
         while not self._answered.wait(0.2):
-            if self.cancelled:
+            if self.canceled:
                 return None
         return self._answer
 
@@ -54,7 +54,7 @@ class InstallWorker(QObject):
     prompt = Signal(object)
     succeeded = Signal(object)
     failed = Signal(str)
-    cancelled = Signal()
+    canceled = Signal()
     finished = Signal()
 
     def __init__(self, options: installer.InstallOptions) -> None:
@@ -65,8 +65,8 @@ class InstallWorker(QObject):
     def run(self) -> None:
         try:
             report = installer.install(self.context, self.options)
-        except Cancelled:
-            self.cancelled.emit()
+        except Canceled:
+            self.canceled.emit()
         except TaskError as exc:
             self.failed.emit(str(exc))
         except Exception as exc:  # noqa: BLE001 - report any bug instead of dying silently

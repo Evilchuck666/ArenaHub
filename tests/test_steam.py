@@ -13,7 +13,7 @@ import pytest
 
 from arenahub import steam_depots, steam_helper
 from arenahub.core import paths, steam
-from arenahub.core.context import Cancelled, PromptKind, TaskError
+from arenahub.core.context import Canceled, PromptKind, TaskError
 
 from .conftest import RecordingContext
 
@@ -254,8 +254,8 @@ def test_run_error(fake_helper):
         steam.run(RecordingContext(answers=["BAD"]), "me", "secret", [2200])
 
 
-def test_run_cancelled(fake_helper):
-    with pytest.raises(Cancelled):
+def test_run_canceled(fake_helper):
+    with pytest.raises(Canceled):
         steam.run(RecordingContext(answers=[]), "me", "secret", [2200])
 
 

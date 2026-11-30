@@ -1,4 +1,4 @@
-"""The look of the window: a dark theme in Quake III Arena's colours, laid out like QuakeBundle.
+"""The look of the window: a dark theme in Quake III Arena's colors, laid out like QuakeBundle.
 
 Blood red is the accent for the main actions, ember gold marks focus and
 highlights, on warm near-black panels.

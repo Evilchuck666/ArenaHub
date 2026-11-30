@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import paths
-from .context import Cancelled, Context, Prompt, PromptKind, TaskError
+from .context import Canceled, Context, Prompt, PromptKind, TaskError
 
 PROMPT_KINDS = {
     "email_code": (PromptKind.EMAIL_CODE, "Steam sent a Steam Guard code to your email."),
@@ -109,7 +109,7 @@ def run(
             if _handle(ctx, message, result, titles, send):
                 break
     except BaseException:
-        # Cancelled or failed: stop the helper at once, even mid-download.
+        # Canceled or failed: stop the helper at once, even mid-download.
         if proc.poll() is None:
             proc.kill()
         proc.wait()
@@ -131,7 +131,7 @@ def _handle(ctx: Context, message: dict, result: SteamResult, titles: dict, send
             kind, text = PROMPT_KINDS[message["kind"]]
             code = ctx.ask(Prompt(kind, text, retry=message.get("retry", False)))
             if code is None:
-                raise Cancelled()
+                raise Canceled()
             send({"code": code})
         case "key":
             key = KeyResult(message["app"], message["result"], message.get("key", ""))

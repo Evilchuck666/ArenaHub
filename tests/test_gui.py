@@ -363,7 +363,7 @@ def test_theme_style_sheet_is_complete():
     from arenahub.gui import theme
 
     style = theme.stylesheet()
-    assert not re.search(r"@[A-Z]", style)  # every colour and image was filled in
+    assert not re.search(r"@[A-Z]", style)  # every color and image was filled in
     for path in re.findall(r"url\(([^)]+)\)", style):
         assert Path(path).is_file(), path
 
@@ -476,7 +476,7 @@ def test_pending_sensitivity_is_saved_on_close(window, tmp_path):
     assert configs.read_player(folder).sensitivity == 6.5
 
 
-def test_name_colours(window):
+def test_name_colors(window):
     window.player_name.setText("Evil")
     window.player_name.setCursorPosition(0)
     swatches = window.findChildren(QPushButton, "swatch")
@@ -501,7 +501,7 @@ def test_unfinished_name_waits_without_a_warning(window, tmp_path, monkeypatch):
     configs.save_player(folder, configs.Player("Ranger", 3))
     monkeypatch.setattr(QMessageBox, "warning", lambda *args: pytest.fail(args[2]))
 
-    # Starting the name with a colour: empty, then only the code.
+    # Starting the name with a color: empty, then only the code.
     for text in ("", "^1"):
         window.player_name.setText(text)
         window.player_name.editingFinished.emit()

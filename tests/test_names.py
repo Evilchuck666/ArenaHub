@@ -8,7 +8,7 @@ from arenahub.core import names
     [
         ("Ranger", [(7, "Ranger")]),
         ("^1Evil^7Chuck", [(1, "Evil"), (7, "Chuck")]),
-        ("^8^aX", [(1, "X")]),  # any character picks a colour: ^8 is black, ^a red
+        ("^8^aX", [(1, "X")]),  # any character picks a color: ^8 is black, ^a red
         ("a^^1b", [(7, "a^"), (1, "b")]),  # '^^' is a '^' followed by the next code
         ("Evil^", [(7, "Evil^")]),  # a trailing '^' is drawn as it is
     ],
@@ -29,7 +29,7 @@ def test_plain():
         ("^1Evil", "^1Evil^7"),
         ("^1Evil^7Chuck", "^1Evil^7Chuck"),  # already back to white
         ("^1Evil^7", "^1Evil^7"),
-        ("Evil^", "Evil^^7"),  # the '^' would take the next character as a colour
+        ("Evil^", "Evil^^7"),  # the '^' would take the next character as a color
     ],
 )
 def test_for_game_ends_in_white(name, in_game):

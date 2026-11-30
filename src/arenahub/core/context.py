@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 
-class Cancelled(Exception):
+class Canceled(Exception):
     """Raised inside a task once the user has asked to stop it."""
 
 
@@ -43,13 +43,13 @@ class Context:
         self._cancel.set()
 
     @property
-    def cancelled(self) -> bool:
+    def canceled(self) -> bool:
         return self._cancel.is_set()
 
     def check(self) -> None:
-        """Stop the task here if it was cancelled."""
+        """Stop the task here if it was canceled."""
         if self._cancel.is_set():
-            raise Cancelled()
+            raise Canceled()
 
     # Reporting --------------------------------------------------------------
 

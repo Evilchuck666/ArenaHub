@@ -5,7 +5,7 @@ Each game folder with configs gets three files, as in QuakeBundle:
 - autoexec.cfg: Quake3e runs it at every start; it only runs the other two.
 - game.cfg:     bindings, HUD, graphics, sound and server settings.
 - player.cfg:   name, sensitivity and model; ArenaHub edits name and sensitivity.
-                The name may hold colour codes (see names).
+                The name may hold color codes (see names).
 
 Every game ArenaHub installs has its own set. A folder without them would
 still use baseq3's, because the engine looks for autoexec.cfg in the mod
@@ -27,7 +27,7 @@ OBSOLETE = ("arenahub.cfg",)
 """Files earlier versions of ArenaHub wrote; the configs above replace them."""
 
 MAX_NAME_LENGTH = 32
-"""Colour codes included. The game keeps 35 characters, which leaves room for
+"""Color codes included. The game keeps 35 characters, which leaves room for
 the ^7 that names.for_game adds."""
 
 
@@ -49,7 +49,7 @@ def validate_name(name: str) -> None:
     if not name:
         raise ValueError("Enter a player name.")
     if not names.plain(name).strip():
-        raise ValueError("Now type your name.")  # only colour codes so far
+        raise ValueError("Now type your name.")  # only color codes so far
     if len(name) > MAX_NAME_LENGTH:
         raise ValueError(f"The player name can have at most {MAX_NAME_LENGTH} characters.")
     if any(ord(ch) < 32 or ch in '"\\;' for ch in name):

@@ -29,7 +29,7 @@ import sys
 import time
 from pathlib import Path
 
-EXIT_OK, EXIT_ERROR, EXIT_CANCELLED = 0, 1, 2
+EXIT_OK, EXIT_ERROR, EXIT_CANCELED = 0, 1, 2
 
 LOGIN_ATTEMPTS = 3
 KEY_TIMEOUT = 15
@@ -47,7 +47,7 @@ def main(argv: list[str]) -> int:
     try:
         return Helper().run()
     except KeyboardInterrupt:
-        return EXIT_CANCELLED
+        return EXIT_CANCELED
 
 
 def self_test() -> int:
@@ -235,7 +235,7 @@ class Helper:
             emit({"type": "prompt", "kind": kind, "retry": bool(codes)})
             code = self.read().get("code", "").strip()
             if not code:
-                return EXIT_CANCELLED
+                return EXIT_CANCELED
             codes = {argument: code}
 
     def legacy_key(self, app_id: int) -> tuple[str, str]:

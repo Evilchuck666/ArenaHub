@@ -353,7 +353,7 @@ class MainWindow(QMainWindow):
         return tab
 
     def _name_colors(self) -> QHBoxLayout:
-        """The name as the game shows it, and buttons that insert Quake III colour codes."""
+        """The name as the game shows it, and buttons that insert Quake III color codes."""
         row = QHBoxLayout()
         row.setSpacing(4)
         self.name_preview = QLabel(textFormat=Qt.TextFormat.RichText)
@@ -521,14 +521,14 @@ class MainWindow(QMainWindow):
         self.worker.prompt.connect(self._on_prompt)
         self.worker.succeeded.connect(self._on_succeeded)
         self.worker.failed.connect(self._on_failed)
-        self.worker.cancelled.connect(self._on_cancelled)
+        self.worker.canceled.connect(self._on_canceled)
         self.worker.finished.connect(self._on_finished)
         self._set_busy(True)
         self.thread.start()
 
     def cancel_install(self) -> None:
         if self.worker:
-            self._set_status("Cancelling…")
+            self._set_status("Canceling…")
             self.cancel_button.setEnabled(False)
             self.worker.context.cancel()
 
@@ -584,8 +584,8 @@ class MainWindow(QMainWindow):
         if text:
             self.progress_text.setText(text)
 
-    def _on_cancelled(self) -> None:
-        self._set_status("Installation cancelled")
+    def _on_canceled(self) -> None:
+        self._set_status("Installation canceled")
         if self._stages:
             self._mark_stage(self._stages[-1], "○", "MUTED")
         self.progress_text.setText("You can start again whenever you like.")

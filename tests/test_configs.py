@@ -83,7 +83,7 @@ def test_set_value_appends_missing_keys():
     "player, message",
     [
         (configs.Player("", 3), "Enter a player name"),
-        (configs.Player("^1^2", 3), "Now type your name"),  # colours only
+        (configs.Player("^1^2", 3), "Now type your name"),  # colors only
         (configs.Player('Bad"Name', 3), "quotes"),
         (configs.Player("x;quit", 3), "semicolons"),
         (configs.Player("x" * 33, 3), "at most"),
@@ -177,7 +177,7 @@ def test_team_and_enemy_models(game_dir, expected):
         assert configs.read_value(text, key) == value, key
 
 
-def test_coloured_name_ends_in_white(tmp_path):
+def test_colored_name_ends_in_white(tmp_path):
     folder = make_install(tmp_path, "baseq3")
     configs.save_player(folder, configs.Player("^1Evil^4Chuck", 3))
 
