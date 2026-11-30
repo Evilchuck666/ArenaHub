@@ -1,6 +1,6 @@
 # 🎮 ArenaHub
 
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20GNU%2FLinux%20%7C%20macOS-blue)
+![Platform](https://img.shields.io/badge/platform-GNU%2FLinux%20%7C%20Windows%20%7C%20macOS-blue)
 ![Python](https://img.shields.io/badge/python-3.13-blue)
 ![PySide6](https://img.shields.io/badge/PySide6-%3E%3D6.8-blue)
 ![Requires](https://img.shields.io/badge/requires-Quake%20III%20Arena%20on%20Steam-blue)
@@ -8,12 +8,12 @@
 [![Latest release](https://img.shields.io/github/v/release/Evilchuck666/ArenaHub?label=download&sort=semver)](https://github.com/Evilchuck666/ArenaHub/releases/latest)
 [![Build and tests](https://github.com/Evilchuck666/ArenaHub/actions/workflows/release.yaml/badge.svg?branch=main)](https://github.com/Evilchuck666/ArenaHub/actions/workflows/release.yaml)
 
-**Quake III Arena, Team Arena and the classic mods, set up in one window.**
+**Back to the arena.**
 
 ArenaHub is a desktop installer and launcher for Quake III Arena. It downloads
 your own Steam copy of the game, installs the [Quake3e](https://github.com/ec-/Quake3e)
 engine with four classic mods and a collection of community maps, and lets you
-play or run your own server on Windows, GNU/Linux or macOS.
+play or run your own server on GNU/Linux, Windows or macOS.
 
 🌐 **Website:** https://evilchuck666.github.io/ArenaHub/
 
@@ -53,7 +53,7 @@ dedicated server, from the same window.
 - Requests your CD keys from Steam and writes them for you.
 - Installs Quake3e, the mods and the map packs, each download checked against a
   SHA-256 checksum.
-- Lets you set your player name, with Quake III colour codes and a live
+- Lets you set your player name, with Quake III color codes and a live
   preview, and your mouse sensitivity.
 - Plays with the OpenGL or Vulkan renderer.
 - Runs a dedicated server with game type, limits, bots and a map rotation you
@@ -123,7 +123,7 @@ direct downloads for each platform, with links to GitHub releases and source.
 | macOS Intel | [Download](https://github.com/Evilchuck666/ArenaHub/releases/latest/download/ArenaHub-macos-x64.zip) |
 | macOS Apple Silicon | [Download](https://github.com/Evilchuck666/ArenaHub/releases/latest/download/ArenaHub-macos-arm64.zip) |
 
-[Release notes](https://github.com/Evilchuck666/ArenaHub/releases/latest)
+[Release notes](https://github.com/Evilchuck666/ArenaHub/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/ArenaHub/releases/latest/download/SHA256SUMS.txt)
 
 The packages are not signed, so macOS Gatekeeper and Windows SmartScreen warn
 the first time you open them.
@@ -167,7 +167,7 @@ arenahub
 
 - A **Steam account that owns Quake III Arena**. Team Arena is optional.
 - An **Internet connection** and about **3 GB** of free space.
-- A **Windows, GNU/Linux or macOS** system. On GNU/Linux, Quake3e needs SDL2
+- A **GNU/Linux, Windows or macOS** system. On GNU/Linux, Quake3e needs SDL2
   (the AUR package installs it); see the
   [technical guide](TECHNICAL_GUIDE.md#system-requirements).
 
